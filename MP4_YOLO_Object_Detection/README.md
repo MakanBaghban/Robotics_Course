@@ -21,18 +21,10 @@ Steps 2 and 3 are still being fixed and do not yet produce usable results.
 ## Dataset
 [grasp-6 on Roboflow](https://universe.roboflow.com/proj-sfl83/grasp-6) (version 7, CC BY 4.0): 3086 images after augmentation, resized to 640x640. Augmentation uses rotation (±15°) and bounding box noise. The dataset is not included.
 
-![Dataset split](Images/Dataset_Split.png)
-
-![Augmentation steps](Images/Augmentation_Steps.png)
-
-![Dataset health check](Images/Dataset_Health_Check.png)
-
 ![Class balance](Images/Class_Balance.png)
 
 ## Training
 50 epochs, image size 640, batch size 16, starting from `yolov8s.pt`, on a Tesla T4. The trained model is in `Weights/best.pt`, and the settings and log are in `Training/`.
-
-![Training batch](Images/Train_Batch_1.jpg)
 
 ![Training results](Images/Training_Results.png)
 
@@ -44,15 +36,12 @@ Steps 2 and 3 are still being fixed and do not yet produce usable results.
 
 Most classes are detected well. The weakest are `tea` (recall 0.17) and `nescafe` (recall 0.53).
 
-| Labels | Predictions |
-|--------|-------------|
-| ![Labels](Images/Validation_Labels_1.jpg) | ![Predictions](Images/Validation_Predictions_1.jpg) |
+![Predictions on validation images](Images/Validation_Predictions_1.jpg)
 
-![Confusion matrix](Images/Confusion_Matrix.png)
+![Normalized confusion matrix](Images/Confusion_Matrix.png)
 
-| | |
-|---|---|
-| ![PR curve](Images/PR_curve.png) | ![F1 curve](Images/F1_curve.png) |
-| ![Precision curve](Images/P_curve.png) | ![Recall curve](Images/R_curve.png) |
+![Precision-recall curve](Images/PR_curve.png)
+
+More plots and sample batches are in `Images/`.
 
 This was a group project completed with one classmate.
