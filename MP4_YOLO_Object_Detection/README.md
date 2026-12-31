@@ -32,7 +32,7 @@ Steps 2 and 3 are still being fixed and do not yet produce usable results.
 ## Training
 50 epochs, image size 640, batch size 16, starting from `yolov8s.pt`, on a Tesla T4. The trained model is in `Weights/best.pt`, and the settings and log are in `Training/`.
 
-![Training batch](Images/Train_Batch.jpg)
+![Training batch](Images/Train_Batch_1.jpg)
 
 ![Training results](Images/Training_Results.png)
 
@@ -46,7 +46,7 @@ Most classes are detected well. The weakest are `tea` (recall 0.17) and `nescafe
 
 | Labels | Predictions |
 |--------|-------------|
-| ![Labels](Images/Validation_Labels.jpg) | ![Predictions](Images/Validation_Predictions.jpg) |
+| ![Labels](Images/Validation_Labels_1.jpg) | ![Predictions](Images/Validation_Predictions_1.jpg) |
 
 ![Confusion matrix](Images/Confusion_Matrix.png)
 
