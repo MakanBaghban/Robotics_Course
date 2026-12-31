@@ -1,0 +1,5 @@
+<launch>
+    <node pkg="turtlesim" type="turtlesim_node" name="turtlesim"/>
+    <node pkg="makan_pkg" type="rotate.py" name="rotating_node" output="screen"/>
+
+</launch>
