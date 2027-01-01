@@ -1,4 +1,4 @@
-# Homework
+# Homeworks
 
 Selected programming parts of the course homework.
 
