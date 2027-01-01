@@ -8,3 +8,4 @@ Course projects for Mechatronics & Robotics, University of Tehran.
 | [MP2_SCARA_Modeling](MP2_SCARA_Modeling) | Kinematics and dynamics of a SCARA robot |
 | [MP3_ROS_Turtle](MP3_ROS_Turtle) | Character drawing and motion control in ROS turtlesim |
 | [MP4_YOLO_Object_Detection](MP4_YOLO_Object_Detection) | Object detection for catering items with YOLOv8 |
+| [Homework](Homework) | Kinematics, Jacobians, rotations and machine learning |

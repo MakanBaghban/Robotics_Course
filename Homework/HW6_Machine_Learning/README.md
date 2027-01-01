@@ -17,9 +17,9 @@ A network with two hidden layers of 50 neurons learns the joint angles of a 3-li
 ## Robot Image Classification
 A custom CNN with residual blocks, trained from scratch to classify drones, humanoids, mobile robots, parallel manipulators and serial manipulators (193 training, 27 validation and 10 test images). The best validation accuracy is 96.3%, and all 10 test images are classified correctly.
 
-![Training curves](Robot_Classification/Images/Training_Curves.png)
+![Training curves](Robot_Classification/Images/Training_Curves.jpg)
 
-![Test predictions](Robot_Classification/Images/Test_Predictions.png)
+![Test predictions](Robot_Classification/Images/Test_Predictions.jpg)
 
 The images are not included.
 
