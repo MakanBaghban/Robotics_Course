@@ -1,0 +1,66 @@
+body {
+    background-image: url('/static/background.jpeg');
+    background-size: cover;
+    font-family: 'Roboto', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    color: #333;
+}
+
+.container {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    text-align: center; /* Change to left alignment */
+    max-width: 400px;
+    width: 100%;
+    margin-left: 160px;
+}
+
+h1 {
+    font-size: 24px;
+    margin-bottom: 20px;
+    font-weight: 700;
+    color: #444;
+}
+
+.file-input {
+    display: block;
+    margin: 0 auto 20px auto;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    width: 100%;
+    box-sizing: border-box;
+    margin-left: 0px;
+}
+
+.upload-btn {
+    padding: 10px 20px;
+    background-color: #007BFF;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-left: 20px; /* Move button to right */
+}
+
+.upload-btn:hover {
+    background-color: #0056b3;
+}
+
+.results {
+    margin-top: 20px;
+    margin-left: 20px; /* Move text to right */
+}
+
+.max-class {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+

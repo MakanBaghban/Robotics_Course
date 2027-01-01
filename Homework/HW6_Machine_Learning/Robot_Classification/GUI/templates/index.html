@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robot Classification</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Robot Classification</h1>
+        <input type="file" id="file-input" class="file-input">
+        <button onclick="uploadFile()" class="upload-btn">Upload</button>
+        <div id="results" class="results">
+            <h2 id="max-class" class="max-class"></h2>
+            <canvas id="probabilityChart" width="400" height="400"></canvas>
+        </div>
+    </div>
+    <script>
+        let chartInstance = null;
+
+        async function uploadFile() {
+            const input = document.getElementById('file-input');
+            const file = input.files[0];
+            if (file) {
+                const formData = new FormData();
+                formData.append('file', file);
+                try {
+                    const response = await fetch('/predict', {
+                        method: 'POST',
+                        body: formData
+                    });
+                    if (response.ok) {
+                        const probabilities = await response.json();
+                        displayResults(probabilities);
+                    } else {
+                        console.error('Server error:', response.statusText);
+                    }
+                } catch (error) {
+                    console.error('Fetch error:', error);
+                }
+            } else {
+                alert("Please select a file.");
+            }
+        }
+
+        function displayResults(probabilities) {
+            const classNames = ["Drone Robot", "Humanoid Robot", "Mobile Robot", "Parallel Robot", "Serial Robot"];
+            const maxIndex = probabilities.indexOf(Math.max(...probabilities));
+            const maxClass = classNames[maxIndex];
+
+            document.getElementById('max-class').innerText = `Main Class: ${maxClass}`;
+
+            if (chartInstance) {
+                chartInstance.destroy();
+            }
+
+            const ctx = document.getElementById('probabilityChart').getContext('2d');
+            chartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: classNames,
+                    datasets: [{
+                        label: 'Class Probabilities',
+                        data: probabilities.map(p => p * 100),
+                        backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                        borderColor: 'rgba(54, 162, 235, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
+

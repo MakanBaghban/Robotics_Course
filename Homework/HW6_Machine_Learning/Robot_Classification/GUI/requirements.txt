@@ -1,0 +1,5 @@
+run this command: pip install -r
+Flask==3.0.3
+torchvision==0.18.0
+Pillow==9.0.1
+torch==2.3.0
